@@ -36,7 +36,7 @@ The historical DermDetect prototype reported 91.68% "accuracy". The [claim ledge
 - non-reproducible optimisation;
 - training and app preprocessing that don't match.
 
-DermDetect-R does not repair that number. It replaces it with a protocol-governed rebuild ([experiment protocol](METHODS_AND_STATUS.md); approvals in the human review log (private record)).
+DermDetect-R does not repair that number. It replaces it with a protocol-governed rebuild ([experiment protocol](METHODS_AND_STATUS.md); approvals were logged per gate; that log is not published).
 
 - **Primary question:** under limited compute, how do frozen MedSigLIP embeddings and an ImageNet-pretrained DenseNet121 compare in class-balanced performance, calibration, selective prediction and end-to-end compute, on the same leakage-safe HAM10000 partitions?
 - **Secondary question:** how robust are the locked systems on an external clinical-image dataset (DDI), and how does benign-vs-malignant performance vary across DDI's Fitzpatrick groups?
@@ -263,7 +263,7 @@ Figures: `figures/reliability_diagrams.svg` and `figures/risk_coverage_ham.svg`.
 - MedSigLIP seven-class temperature scaling barely improved validation NLL, and slightly worsened validation Brier and ECE (M5). The test-set deficit did not appear.
 - MedSigLIP realized test coverage fell below the validation targets.
 - Both systems fail to transfer to DDI, and MedSigLIP fails worse.
-- Earlier engineering failures are preserved in the dated updates (private record): memory-guard stops, crashes, descriptor and host defects, and stopped cloud attempts.
+- Earlier engineering failures are preserved in the dated development log (not published): memory-guard stops, crashes, descriptor and host defects, and stopped cloud attempts.
 
 ## 10. Conclusion
 

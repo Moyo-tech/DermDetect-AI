@@ -26,11 +26,11 @@ M2 integrity/split contracts and M3 runtime preparation are completed within the
 
 The public code's software tests use invented metadata/text/pixels/features. They demonstrate implementation contracts, not diagnostic performance or complete duplicate discovery. Source permissions, exact data/artifact hashes, actual runtime/device isolation and approved resource budgets remain prerequisites for real reproduction.
 
-## Agentic engineering and human scientific control
+## Scientific control and review
 
-Agents support implementation, synthetic testing, authorized evidence inspection, failure diagnosis and structured decision proposals. The user controls research direction, permissions, bounded execution, policy acceptance and required human image-review decisions. Provider shutdown is user-attested where no independent control is available; it is not called invoice verification.
+The author controls research direction, permissions, bounded execution, policy acceptance and the required human image-review decisions. Provider shutdown is author-attested where no independent control is available; it is not called invoice verification.
 
-Source findings, agent recommendations and human decisions are recorded separately. Unclear findings are preserved rather than forced into certainty. Neither extensive automation nor human approval makes an untested scientific result valid. Independent held-out evaluation and transparent reporting are still required.
+In the duplicate review, published source findings, AI-assisted recommendations and human decisions are recorded separately. Unclear findings are preserved rather than forced into certainty. Neither automation nor human approval makes an untested scientific result valid. Independent held-out evaluation and transparent reporting are still required.
 
 ## Failure and provenance policy
 

@@ -23,6 +23,7 @@ def make(d, n=6, label='malignant', bad_label=False, extra=None, missing=False):
     return d
 
 
+@unittest.skipUnless(all(__import__('importlib.util').util.find_spec(m) for m in ('PIL',)), 'requires the model-development environment (requirements-m3-model-dev.txt)')
 class DDIIntegrityTests(unittest.TestCase):
     def setUp(self):
         self.t = tempfile.TemporaryDirectory(); self.addCleanup(self.t.cleanup); self.old = m.EXPECTED_IMAGES; m.EXPECTED_IMAGES = 6

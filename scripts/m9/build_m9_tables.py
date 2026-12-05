@@ -137,7 +137,8 @@ for g in GROUPS:
 x0, w, y0, step = 260, 460, 50, 46; X = lambda a: x0 + (a - .2)/.8*w
 body = [f'<text x="20" y="28" font-size="14" font-weight="600" fill="{INK}">AUROC with 95% bootstrap intervals (DDI) and HAM binary point estimates</text>']
 for t in (.2, .3, .4, .5, .6, .7, .8, .9, 1.):
-    body += [f'<line x1="{X(t)}" y1="{y0-6}" x2="{X(t)}" y2="{y0+step*len(rows)}" stroke="{"#8e8e93" if t == .5 else GRID}" {"stroke-dasharray=\"4 4\"" if t == .5 else ""}/>',
+    stroke = '#8e8e93' if t == .5 else GRID; dash = 'stroke-dasharray="4 4"' if t == .5 else ''  # no backslash in f-string: Python 3.11
+    body += [f'<line x1="{X(t)}" y1="{y0-6}" x2="{X(t)}" y2="{y0+step*len(rows)}" stroke="{stroke}" {dash}/>',
              f'<text x="{X(t)}" y="{y0+step*len(rows)+16}" font-size="11" text-anchor="middle" fill="{INK}">{t:.1f}</text>']
 for i, (label, d, di, m, mi) in enumerate(rows):
     y = y0 + i*step + 14

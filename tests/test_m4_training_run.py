@@ -1,4 +1,8 @@
 """Invented CPU tensors only: real AdamW/dropout/resume trajectory tests."""
+import importlib.util as _spec
+import unittest as _unittest
+if any(_spec.find_spec(_m) is None for _m in ('numpy', 'torch')):
+    raise _unittest.SkipTest('requires the model-development environment (requirements-m3-model-dev.txt)')
 import copy
 from pathlib import Path
 import random

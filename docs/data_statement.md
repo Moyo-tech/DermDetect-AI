@@ -55,6 +55,5 @@ Targets were 70/15/15 with seed 20260729 and fixed class-wise quotas.
 ## Privacy and release
 
 - Both datasets are public research releases of de-identified images.
-- This project redistributes no images or derived per-image data.
+- This project redistributes no images and no per-image data. The one per-lesion file published is the HAM internal-test replay bundle (`docs/results/replay/`): opaque lesion identifiers, labels and mean logits, with no image identifiers. It is derived from HAM10000 and is shared under the same CC BY-NC 4.0 terms. Nothing per-image or per-lesion is published for DDI.
 - The aggregate tables in `results/` contain only counts and metrics.
-- Before any public release, check provenance and privacy for every figure, and confirm the HAM and DDI terms allow publishing derived aggregates.
