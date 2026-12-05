@@ -1,4 +1,8 @@
 """Invented files/tiny CPU encoder only; interrupted extraction recovery contracts."""
+import importlib.util as _spec
+import unittest as _unittest
+if any(_spec.find_spec(_m) is None for _m in ('numpy', 'torch')):
+    raise _unittest.SkipTest('requires the model-development environment (requirements-m3-model-dev.txt)')
 import hashlib
 import json
 from pathlib import Path

@@ -15,6 +15,7 @@ from dermdetect.data.schemas import ContractError, ManifestRecord
 import prepare_ham_pair_views as views
 
 
+@unittest.skipUnless(all(__import__('importlib.util').util.find_spec(m) for m in ('PIL',)), 'requires the model-development environment (requirements-m3-model-dev.txt)')
 class PairViewTests(unittest.TestCase):
     def setUp(self):
         from PIL import Image

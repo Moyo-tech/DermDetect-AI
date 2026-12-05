@@ -177,6 +177,7 @@ class Supervision(unittest.TestCase):
 
 
 class BackendAdapters(unittest.TestCase):
+    @unittest.skipUnless(all(__import__('importlib.util').util.find_spec(m) for m in ('torch', 'PIL')), 'requires the model-development environment (requirements-m3-model-dev.txt)')
     def test_tiny_torch_backend_uses_one_dense_pass_and_pinned_med_route(self):
         # Tiny invented modules exercise the production adapter methods. No
         # actual DenseNet/MedSigLIP checkpoint is constructed or loaded.
@@ -230,6 +231,7 @@ class NativeRuntime(unittest.TestCase):
 
 
 class RuntimeImports(unittest.TestCase):
+    @unittest.skipUnless(all(__import__('importlib.util').util.find_spec(m) for m in ('torch', 'torchvision', 'transformers')), 'requires the model-development environment (requirements-m3-model-dev.txt)')
     def test_offline_encoder_adapter_dependencies_import_no_models(self):
         import ssl
         from transformers import AutoModel,AutoImageProcessor

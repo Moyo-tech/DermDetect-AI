@@ -53,7 +53,7 @@ The point of the rebuild was to make each number traceable, and to make it hard 
 - **An external test.** DDI is a different modality (clinical photos), has a different disease mix and covers predefined skin-tone groups.
 - **Real cost accounting.** GPU, CPU, storage and money are measured per stage, and first-run cost is kept separate from cached re-adaptation.
 - **Negative findings kept.** The DDI collapse, inconclusive comparisons, failed runs and one protocol deviation are all reported, not hidden.
-- **Replayable.** Recomputing the HAM metrics from the saved predictions with the locked code reproduces every number exactly. 647 tests pass.
+- **Replayable.** The lesion-level HAM test predictions are published. Running them through the locked evaluator reproduces every reported HAM metric and interval exactly ([how to check](#run-the-checks)). 433 tests pass.
 
 ## What this does not show
 
@@ -63,35 +63,46 @@ The point of the rebuild was to make each number traceable, and to make it hard 
 - DDI has no patient IDs, so DDI intervals treat each image as independent.
 - See the report's limitations and deviations sections.
 
+## Who can use this, and how
+
+- **Choosing a model under limited compute.** A medical-imaging researcher or ML engineer deciding between reusing a large medical encoder and adapting a smaller general-purpose model can use this comparison to plan their own tests. The two lessons that transfer are to budget for inference on the hardware you actually have, and to test on relevant external images before committing to a model.
+- **Checking the evidence.** Anyone can clone the repository and recompute every reported HAM test metric and interval from the published lesion-level predictions ([how to check](#run-the-checks)). DDI is different: per-image scores were not retained, so the DDI numbers can be checked against the released aggregate tables but an ROC curve cannot be rebuilt.
+- **Extending the protocol.** A graduate researcher with access to HAM10000 and the pinned weights can rerun stages or swap in a different encoder while keeping the data split, label mapping and evaluation rules fixed, so that the new result is directly comparable. The [reproducibility guide](docs/reproducibility.md) lists what is needed.
+
 ## Repository map
 
 | Path | Contents |
 |---|---|
-| `docs/` | Protocol, final report, model card, data statement, reproducibility guide, claim ledger, milestone tracker and decision records |
+| `docs/` | Methods, final report, model card, data statement, reproducibility guide and provenance notes; result tables in `docs/results/`, figures in `docs/figures/` |
 | `src/dermdetect/` | Data contracts, model wrappers, probes and calibration, the locked evaluator and metrics, and the DDI adapter |
-| `scripts/` | Supervised runners for each stage |
-| `tests/` | 647 tests on invented or synthetic data |
+| `scripts/` | Supervised runners for each stage; `scripts/m9/` builds the tables and replays the test metrics |
+| `tests/` | 433 tests on invented or synthetic data, plus the replay of the published predictions |
 | `requirements-m3-model-dev*.txt` | Pinned Python 3.11 environment (hash lock) |
 | `Notebooks/`, `app.py`, `model/` | The original prototype, preserved as history; not the rebuilt pipeline |
 
-Run the test suite:
+## Run the checks
+
+Python 3.11 is the tested version.
 
 ```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements-m3-model-dev.txt
 PYTHONPATH=src:tests python -m unittest discover -s tests
+python scripts/m9/replay_published_predictions.py
 ```
+
+- The first check runs 433 tests on invented data. Without the requirements installed, the standard-library tests still run and the rest are skipped.
+- The second check recomputes every reported HAM test metric and bootstrap interval from the published lesion-level predictions and requires an exact match. It needs no dependencies and takes about 20 seconds.
 
 Real data, weights and caches are not distributed. Rebuilding needs HAM10000, the pinned weights (including accepting MedSigLIP's terms) and an accelerator; see [reproducibility](docs/reproducibility.md).
 
-## Human and AI-agent contributions
-
-The author set the research question and the scientific and compute boundaries, and approved every gate. Those gates covered data access, split, lock, unseal, spend and retention. The author also made the required human visual-audit decisions and controlled provider spending. AI coding agents implemented and tested the code, prepared review packages, ran the approved jobs, and documented failures and limits. Agent recommendations and human decisions are recorded separately throughout (human review log (private record)).
-
 ## Data and licences
 
-- **HAM10000:** Harvard Dataverse, DOI 10.7910/DVN/DBW86T, CC BY-NC 4.0.
-- **DDI:** used under its research terms (non-commercial, non-clinical, no redistribution). Only aggregate results are reported; no DDI images or per-image outputs are stored or shared.
+- **Code:** MIT licence ([LICENSE](LICENSE)). The licence covers the code only, not the datasets, the model weights or the historical example images.
+- **HAM10000:** Tschandl, Rosendahl and Kittler, *Scientific Data* 5, 180161 (2018). Harvard Dataverse, DOI 10.7910/DVN/DBW86T, CC BY-NC 4.0.
+- **DDI:** Daneshjou et al., "Disparities in dermatology AI performance on a diverse, curated clinical image set", *Science Advances* (2022), DOI 10.1126/sciadv.abq6147; dataset DOI 10.71718/kqee-3z39 (Stanford AIMI). Used under its Research Use Agreement (personal, non-commercial, non-clinical research; no redistribution). Only aggregate results are reported; no DDI images or per-image outputs are stored or shared.
 - **MedSigLIP:** Health AI Developer Foundations terms.
-- **This repository** contains no research images, patient data, credentials or trained research weights.
+- **This repository** contains no research images, patient data, credentials or trained research weights. The replay bundle in `docs/results/replay/` is derived from HAM10000 (lesion-level labels and logits, no image identifiers) and is shared under CC BY-NC 4.0.
 
 ## The original prototype
 
