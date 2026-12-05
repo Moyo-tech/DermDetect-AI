@@ -2,12 +2,13 @@ name: tests
 
 on:
   push:
+    branches: [main]
   pull_request:
 
 jobs:
   tests:
     # macOS arm64 matches the platform of the hash-locked environment.
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
