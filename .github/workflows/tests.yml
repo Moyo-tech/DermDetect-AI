@@ -15,7 +15,7 @@ jobs:
           python-version: "3.11"
           cache: pip
       - name: Install the hash-locked environment
-        run: pip install --require-hashes --only-binary=:all: -r requirements-m3-model-dev.lock.txt
+        run: "pip install --require-hashes --only-binary=:all: -r requirements-m3-model-dev.lock.txt"
       - name: Run the test suite
         run: PYTHONPATH=src:tests python -m unittest discover -s tests
       - name: Replay the published test predictions
