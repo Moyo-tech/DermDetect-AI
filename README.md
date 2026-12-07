@@ -96,6 +96,18 @@ python scripts/m9/replay_published_predictions.py
 
 Real data, weights and caches are not distributed. Rebuilding needs HAM10000, the pinned weights (including accepting MedSigLIP's terms) and an accelerator; see [reproducibility](docs/reproducibility.md).
 
+## Agentic engineering
+
+This project was built with AI coding agents (OpenAI Codex and Claude Code) as engineering assistance, under a protocol in which no consequential step went ahead without the author's approval.
+
+**The author:**
+- set the research question and scope, and decided to rebuild the prototype after auditing it;
+- approved every gate: data access, split targets and seed, the lock, the opening of each test set, spending and retention;
+- made the 366 visual duplicate-review decisions, which were the binding ones;
+- revised or rejected plans, held the accounts, licences and budget, and reviewed and approved the code and results.
+
+**The agents** assisted with implementation under that direction. They wrote pipeline code alongside the author's, wrote and ran the tests, gave first-pass, non-binding recommendations on 647 of the 665 candidate duplicate pairs, ran the approved compute jobs, drafted documentation and carried out a pre-publication code review. Agent recommendations and human decisions are recorded separately throughout.
+
 ## Data and licences
 
 - **Code:** MIT licence ([LICENSE](LICENSE)). The licence covers the code only, not the datasets, the model weights or the historical example images.
